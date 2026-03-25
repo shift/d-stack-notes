@@ -219,7 +219,42 @@ Endpunktsicherheitswerkzeuge erfordert.
 | **Secure Boot / TPM** | Hardware-verankertes Vertrauen fur Endpunkt-Integritat. Passt zu Zero-Trust und BSI-IT-Grundschutz-Anforderungen. |
 | **Festplattenverschlusselung (LUKS / dm-crypt)** | Vollverschlusselung fur Server und Arbeitsplatze. Erganzt das gelistete AES. |
 
-### 2.11 Weitere bemerkenswerte Abwesenheiten
+### 2.11 Gerate- und Flottenmanagement
+
+Die Landkarte enthalt kein Werkzeug fur das Lebenszyklusmanagement von
+Desktops, Laptops oder Servern. Dies umfasst Patch-Management,
+Konfigurationsdurchsetzung, Betriebssystem-Provisionierung,
+Compliance-Scanning und automatisierten Flottenbetrieb.
+
+Das Schichtenmodell auf der Webseite listet explizit Unterkategorien, die dies
+abdecken sollten -- "Betriebsumgebung", "Administration", "Distribution",
+"Sicherung und Wiederherstellung" -- aber keiner davon sind Technologien
+zugeordnet.
+
+Dies ist eine kritische betriebliche Lucke:
+
+- **BSI IT-Grundschutz** (im Gesamtbild vorgeschrieben) fordert explizit
+  Patch-Management-Prozesse.
+- Das Architekturprinzip **Managed Services Only** verlangt professionellen
+  Betrieb -- Patching ist die grundlegendste betriebliche Aufgabe.
+- Die EU-**NIS2-Richtlinie** verlangt nachweisbares Patch- und
+  Schwachstellenmanagement fur wesentliche und wichtige Einrichtungen,
+  einschliesslich der offentlichen Verwaltung.
+- **SUSE Manager** (vom selben Unternehmen wie Rancher, das bereits auf der
+  Landkarte ist) ist eine Gerateverwaltungs- und Patching-Plattform fur
+  Linux-Flotten, die naturlich passen wurde.
+
+| Technologie | Begruendung |
+|---|---|
+| **Patch-Management-Plattform** | Kein Werkzeug fur automatisiertes OS- und Anwendungspatching uber Flotten hinweg. Beispiele: SUSE Manager, Uyuni (Open-Source-Upstream von SUSE Manager), Spacewalk, Canonical Landscape. Behordenflotten mit Tausenden von Rechnern konnen nicht manuell gepatcht werden. |
+| **Konfigurationsmanagement** | Ansible ist in unserer IaC-Luckenliste (Abschnitt 2.2), aber ebenso wichtig hier -- es ist das primare Werkzeug fur die Durchsetzung konsistenter Konfiguration und das Ausrollen von Patches uber gemischte Flotten von Desktops, Laptops und Servern. Auch: Puppet, Chef, Salt. |
+| **Systemmanagement-Plattform** | Keine zentralisierte Verwaltung fur gemischte Gerateflotten. Beispiele: SUSE Manager, Foreman/Katello, Microsoft SCCM/Intune. Diese Plattformen vereinen Patching, Provisionierung, Inventar und Compliance in einer einzigen Oberflache. |
+| **Betriebssystem-Provisionierung und Image-Management** | Kein Werkzeug fur das Erstellen, Testen und Bereitstellen von OS-Images auf Bare Metal oder VMs. Beispiele: Foreman, MAAS, Packer, cloud-init, Ignition (fur unveranderliche Betriebssysteme wie SLE Micro, Fedora CoreOS). |
+| **Compliance-Scanning (Host-Ebene)** | Keine Werkzeuge zur Uberprufung, ob Endpunkte Sicherheitsbaselines erfullen. OpenSCAP implementiert direkt BSI- und CIS-Benchmarks. Der Stack schreibt BSI IT-Grundschutz vor, bietet aber kein Werkzeug zur Uberprufung der Einhaltung. |
+| **Schwachstellenscanning** | Kein Host-Schwachstellenscanner. Beispiele: OpenVAS/Greenbone, Trivy (deckt auch Container ab). Gefordert durch NIS2 und BSI IT-Grundschutz. |
+| **Sicherung und Wiederherstellung** | Das Schichtenmodell listet "Sicherung und Wiederherstellung", aber es sind keine Produkte zugeordnet. Beispiele: Bareos, BorgBackup, Restic, Velero (fur Kubernetes). |
+
+### 2.12 Weitere bemerkenswerte Abwesenheiten
 
 | Technologie | Begruendung |
 |---|---|

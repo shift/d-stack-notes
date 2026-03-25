@@ -213,7 +213,41 @@ endpoint security tooling.
 | **Secure Boot / TPM** | Hardware-rooted trust for endpoint integrity. Aligns with Zero-Trust and BSI IT-Grundschutz requirements. |
 | **Disk Encryption (LUKS / dm-crypt)** | Full-disk encryption for servers and workstations. Complements the listed AES. |
 
-### 2.11 Other Notable Absences
+### 2.11 Device & Fleet Management
+
+The landscape has no tooling for managing the lifecycle of desktops, laptops,
+or servers. This covers patch management, configuration enforcement, OS
+provisioning, compliance scanning, and automated fleet operations.
+
+The layer model on the website explicitly lists subcategories that should cover
+this -- "Betriebsumgebung" (operating environment), "Administration",
+"Distribution", "Sicherung und Wiederherstellung" (backup and recovery) -- but
+none have any technologies assigned.
+
+This is a critical operational gap:
+
+- **BSI IT-Grundschutz** (mandated by the Gesamtbild) explicitly requires
+  patch management processes.
+- The **Managed Services Only** architecture principle demands professional
+  operations -- patching is the most fundamental operational task.
+- The EU **NIS2 directive** requires demonstrable patch and vulnerability
+  management for essential and important entities, which includes public
+  administration.
+- **SUSE Manager** (from the same company as Rancher, which is already on the
+  landscape) is a device management and patching platform for Linux fleets
+  that would fit naturally.
+
+| Technology | Rationale |
+|---|---|
+| **Patch management platform** | No tool for automated OS and application patching across fleets. Examples: SUSE Manager, Uyuni (open-source SUSE Manager upstream), Spacewalk, Canonical Landscape. Government fleets of thousands of machines cannot be patched manually. |
+| **Configuration management** | Ansible is in our IaC gaps list (section 2.2) but it is equally important here -- it is the primary tool for enforcing consistent configuration and rolling out patches across mixed fleets of desktops, laptops, and servers. Also: Puppet, Chef, Salt. |
+| **Systems management platform** | No centralised management for mixed device fleets. Examples: SUSE Manager, Foreman/Katello, Microsoft SCCM/Intune. These platforms combine patching, provisioning, inventory, and compliance in a single pane. |
+| **OS provisioning & image management** | No tooling for building, testing, and deploying OS images to bare metal or VMs. Examples: Foreman, MAAS, Packer, cloud-init, Ignition (for immutable OSes like SLE Micro, Fedora CoreOS). |
+| **Compliance scanning (host-level)** | No tools for verifying that endpoints meet security baselines. OpenSCAP directly implements BSI and CIS benchmarks. The stack mandates BSI IT-Grundschutz but provides no tooling to verify compliance against it. |
+| **Vulnerability scanning** | No host vulnerability scanner. Examples: OpenVAS/Greenbone, Trivy (also covers containers). Required by NIS2 and BSI IT-Grundschutz. |
+| **Backup & recovery** | The layer model lists "Sicherung und Wiederherstellung" but no products are assigned. Examples: Bareos, BorgBackup, Restic, Velero (for Kubernetes). |
+
+### 2.12 Other Notable Absences
 
 | Technology | Rationale |
 |---|---|
