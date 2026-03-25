@@ -400,6 +400,7 @@ Landkarte sind.
 | **HTML** | Die grundlegende Web-Auszeichnungssprache. CSS ist gelistet, aber HTML nicht. |
 | **DNS-over-HTTPS / DNS-over-TLS** | Verschlusselte DNS-Varianten. DNS ist auf der Landkarte, verschlusselte Formen nicht. |
 | **S/MIME** | E-Mail-Signierung/-Verschlusselung. Erganzt das gelistete SMTPS. |
+| **Forgejo** | Leichtgewichtige Git-Forge ([forgejo.org](https://forgejo.org/)), Community-Fork von Gitea unter Codeberg e.V. (deutscher gemeinnutziger Verein). Die Landkarte listet GitLab als CI/CD-Werkzeug, aber GitLab ist bekannt ressourcenhungrig -- eine vollstandige Instanz benotigt mehrere Gigabyte RAM und erhebliche CPU selbst im Leerlauf. Fur kleine bis mittelgrosse Teams, was die meisten behordlichen IT-Einheiten beschreibt, bietet Forgejo Git-Hosting, Issue-Tracking, CI (uber Forgejo Actions, kompatibel mit GitHub-Actions-Workflows) und Paket-Registries bei einem Bruchteil des Ressourcenbedarfs. Codeberg selbst lauft auf Forgejo und hostet einen grossen Teil der deutschen Open-Source-Arbeit. Das Prinzip "Made in EU First" begunstigt es: Forgejo wird von einem deutschen gemeinnuetzigen Verein geleitet, wahrend GitLab Inc. ein US-Unternehmen ist. |
 
 ### 2.20 Plattform-Engineering / Interne Entwicklerportale
 

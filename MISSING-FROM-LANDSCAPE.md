@@ -391,6 +391,7 @@ applicable regulations with no corresponding technology on the landscape.
 | **HTML** | The fundamental web markup language. CSS is listed but HTML is not. |
 | **DNS-over-HTTPS / DNS-over-TLS** | Encrypted DNS variants. DNS is on the landscape but encrypted forms are not. |
 | **S/MIME** | Email signing/encryption. Complements the listed SMTPS. |
+| **Forgejo** | Lightweight Git forge ([forgejo.org](https://forgejo.org/)), community fork of Gitea under Codeberg e.V. (German nonprofit). The landscape lists GitLab as a CI/CD tool, but GitLab is notoriously resource-heavy -- a full instance demands multiple gigabytes of RAM and significant CPU even at idle. For small to mid-size teams, which describes most government IT units, Forgejo provides Git hosting, issue tracking, CI (via Forgejo Actions, compatible with GitHub Actions workflows), and package registries at a fraction of the resource cost. Codeberg itself runs on Forgejo and hosts a large portion of German open-source work. The "Made in EU First" principle favours it: Forgejo is governed by a German nonprofit, whereas GitLab Inc. is a US corporation. |
 
 ### 2.20 Platform Engineering / Internal Developer Portals
 
