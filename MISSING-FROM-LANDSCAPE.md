@@ -189,11 +189,34 @@ object-oriented storage standards. Time-series, search, and caching are absent.
 | **IDSA (International Data Spaces)** | Data sovereignty architecture with German government backing. |
 | **Open Policy Agent (OPA)** | CNCF graduated policy engine. Aligns with Policy-as-Code aspiration. |
 
-### 2.10 Other Notable Absences
+### 2.10 Endpoint Security & Operating Systems
+
+The landscape lists Android and iOS as mobile operating systems under Zugang >
+Native Apps. It lists no desktop or server operating systems and no endpoint
+security technologies at all. The security subcategory covers only
+cryptographic primitives and auth protocols.
+
+This is a significant gap. The stack lists Kubernetes, Rancher, Docker Swarm,
+OKD, Nomad, and multiple container orchestration tools -- all of which run on
+Linux. Rancher (listed under Plattform > Integration) is a Kubernetes cluster
+management platform from SUSE, a Linux company, but the underlying OS is not
+acknowledged. The declared Zero-Trust architecture principle fundamentally
+depends on endpoint posture assessment, which requires both OS-level and
+endpoint security tooling.
 
 | Technology | Rationale |
 |---|---|
-| **Linux** | Android and iOS listed as mobile OSes, but the dominant server/cloud OS is absent. |
+| **Linux** | The foundational server and cloud OS. Every container orchestration tool on the landscape (Kubernetes, Rancher, Docker Swarm, OKD, Nomad) runs on Linux. SUSE (Rancher's parent) produces SLE Micro for immutable container hosts. The stack cannot credibly omit the OS that underpins its entire platform layer. |
+| **Desktop OS policy** | No desktop OS is listed (Windows, macOS, Linux desktop). Government workstations need a reference. |
+| **EDR (Endpoint Detection & Response)** | No endpoint protection tooling is listed. Essential for Zero-Trust posture. |
+| **MDM (Mobile Device Management)** | Android and iOS are listed but no device management for securing and configuring them. |
+| **Secure Boot / TPM** | Hardware-rooted trust for endpoint integrity. Aligns with Zero-Trust and BSI IT-Grundschutz requirements. |
+| **Disk Encryption (LUKS / dm-crypt)** | Full-disk encryption for servers and workstations. Complements the listed AES. |
+
+### 2.11 Other Notable Absences
+
+| Technology | Rationale |
+|---|---|
 | **SSH / SFTP** | FTPS is listed but not SSH-based secure shell or file transfer. |
 | **WireGuard** | Modern VPN protocol (Linux kernel native). IPSec is listed but WireGuard is increasingly preferred. |
 | **Matrix Protocol** | Decentralised, E2E-encrypted messaging. Already used by the Bundeswehr (BwMessenger) and French government (Tchap). |

@@ -193,11 +193,36 @@ Caching-Datenbanken fehlen.
 | **IDSA (International Data Spaces)** | Datensouveranitats-Architektur mit Unterstutzung der Bundesregierung. |
 | **Open Policy Agent (OPA)** | CNCF graduated Policy-Engine. Passt zum Policy-as-Code-Ziel. |
 
-### 2.10 Weitere bemerkenswerte Abwesenheiten
+### 2.10 Endpunktsicherheit und Betriebssysteme
+
+Die Landkarte listet Android und iOS als mobile Betriebssysteme unter Zugang >
+Native Apps. Es sind keine Desktop- oder Server-Betriebssysteme und keinerlei
+Endpunktsicherheitstechnologien aufgefuhrt. Die Sicherheitsunterkategorie
+umfasst ausschliesslich kryptografische Grundbausteine und
+Authentifizierungsprotokolle.
+
+Dies ist eine erhebliche Lucke. Der Stack listet Kubernetes, Rancher, Docker
+Swarm, OKD, Nomad und mehrere Container-Orchestrierungswerkzeuge -- die alle
+auf Linux laufen. Rancher (unter Plattform > Integration gelistet) ist eine
+Kubernetes-Cluster-Management-Plattform von SUSE, einem Linux-Unternehmen,
+aber das zugrunde liegende Betriebssystem wird nicht anerkannt. Das erklarte
+Zero-Trust-Architekturprinzip hangt grundlegend von der Endpunkt-
+Zustandsbewertung ab, die sowohl Betriebssystem- als auch
+Endpunktsicherheitswerkzeuge erfordert.
 
 | Technologie | Begruendung |
 |---|---|
-| **Linux** | Android und iOS als mobile Betriebssysteme gelistet, aber das dominierende Server-/Cloud-OS fehlt. |
+| **Linux** | Das grundlegende Server- und Cloud-Betriebssystem. Jedes Container-Orchestrierungswerkzeug auf der Landkarte (Kubernetes, Rancher, Docker Swarm, OKD, Nomad) lauft auf Linux. SUSE (Ranchers Mutterkonzern) produziert SLE Micro fur unveranderliche Container-Hosts. Der Stack kann das Betriebssystem, das seine gesamte Plattformschicht tragt, nicht glaubwurdig auslassen. |
+| **Desktop-Betriebssystem-Richtlinie** | Kein Desktop-OS ist gelistet (Windows, macOS, Linux-Desktop). Behorden-Arbeitsplatze brauchen eine Referenz. |
+| **EDR (Endpoint Detection & Response)** | Kein Endpunktschutz-Werkzeug ist gelistet. Wesentlich fur Zero-Trust-Zustandsbewertung. |
+| **MDM (Mobile Device Management)** | Android und iOS sind gelistet, aber keine Gerateverwaltung fur deren Absicherung und Konfiguration. |
+| **Secure Boot / TPM** | Hardware-verankertes Vertrauen fur Endpunkt-Integritat. Passt zu Zero-Trust und BSI-IT-Grundschutz-Anforderungen. |
+| **Festplattenverschlusselung (LUKS / dm-crypt)** | Vollverschlusselung fur Server und Arbeitsplatze. Erganzt das gelistete AES. |
+
+### 2.11 Weitere bemerkenswerte Abwesenheiten
+
+| Technologie | Begruendung |
+|---|---|
 | **SSH / SFTP** | FTPS ist gelistet, aber nicht SSH-basierter Dateizugriff oder Secure Shell. |
 | **WireGuard** | Modernes VPN-Protokoll (Linux-Kernel-nativ). IPSec ist gelistet, aber WireGuard wird zunehmend bevorzugt. |
 | **Matrix-Protokoll** | Dezentrales, Ende-zu-Ende-verschlusseltes Messaging. Bereits von der Bundeswehr (BwMessenger) und der franzosischen Regierung (Tchap) genutzt. |
