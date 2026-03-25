@@ -1,0 +1,208 @@
+# Fehlende Technologien in der D-Stack-Landkarte
+
+> Dieses Dokument listet Technologien und Standards auf, die auf der
+> **[deutschland-stack.gov.de](https://deutschland-stack.gov.de/) Webseite
+> genannt werden**, aber **noch nicht in den
+> [Landkarten](https://technologie.deutschland-stack.gov.de/)-CSV-Daten
+> enthalten sind**.
+>
+> Zusatzlich werden Technologien aufgefuhrt, die **auf der Webseite nicht
+> erwahnt werden**, aber angesichts der erklarten Ziele, Architekturprinzipien
+> und des Schichtenmodells des Stacks begruendet sind.
+>
+> Letzter Abgleich mit Landkarten-Daten: Marz 2026
+
+---
+
+## 1. Auf der Webseite genannt, in der Landkarte fehlend
+
+Diese Technologien erscheinen im
+[Gesamtbild](https://deutschland-stack.gov.de/gesamtbild/) oder im
+[Schichtenmodell](https://deutschland-stack.gov.de/aufbau/), haben aber keinen
+Eintrag in den Landkarten-CSV-Daten.
+
+### 1.1 DevSecOps und APIs (Gesamtbild)
+
+| Technologie | Kontext auf der Webseite | Typ |
+|---|---|---|
+| **MQTT** | Als Austauschprotokoll neben REST, gRPC und GraphQL genannt. | Protokoll / Standard |
+| **Git** | Als Standard fur Versionskontrolle genannt. | Werkzeug / Standard |
+| **SBOM (SPDX / CycloneDX)** | Als erforderlich fur die Auflistung von Softwarekomponenten genannt. | Standard |
+| **OWASP** | Als Sicherheitsleitfaden genannt. | Framework / Richtlinie |
+| **IaC (Infrastructure as Code)** | Als DevSecOps-Prinzip genannt. Kein konkretes Produkt benannt. | Prinzip |
+| **PaC (Policy as Code)** | Als DevSecOps-Prinzip genannt. Kein konkretes Produkt benannt. | Prinzip |
+
+### 1.2 Semantische Technologien und Echtzeitanalytik (Gesamtbild)
+
+| Technologie | Kontext auf der Webseite | Typ |
+|---|---|---|
+| **OWL** | Neben RDF fur Linked Data und Ontologien genannt. | Standard |
+| **SPARQL** | Neben RDF als Abfragesprache fur semantische Daten genannt. | Standard |
+| **SKOS** | Fur Wissensorganisationssysteme genannt. | Standard |
+| **ODF (Open Document Format)** | Als Dokumentenformat-Standard genannt. | Standard |
+| **PDF/UA** | Als barrierefreier Dokumentenformat-Standard genannt. | Standard |
+| **SQL** | Fur relationale Datenabfragen genannt. Datenbanken sind auf der Landkarte, SQL selbst nicht. | Standard |
+| **ODBC** | Als Datenbank-Konnektivitatsstandard genannt. | Standard |
+| **JDBC** | Als Datenbank-Konnektivitatsstandard genannt. | Standard |
+| **Apache Kafka** | Explizit fur Streaming-Analytik genannt. | Plattform / Produkt |
+| **ETL** | Als Business-Intelligence-Mechanismus genannt. Kein konkretes Produkt. | Konzept |
+| **OLAP** | Als Business-Intelligence-Mechanismus genannt. Kein konkretes Produkt. | Konzept |
+| **XOV** | Fur Verwaltungsdatenstandards und semantische Interoperabilitat genannt. | Standardfamilie |
+| **HL7** | Als Gesundheitsdatenstandard genannt. | Standard |
+| **SWIFT** | Als Finanznachrichtenstandard genannt. | Standard |
+
+### 1.3 Virtualisierte softwarebasierte Infrastruktur (Gesamtbild)
+
+| Technologie | Kontext auf der Webseite | Typ |
+|---|---|---|
+| **NFV (Network Function Virtualisation)** | Fur die Entkopplung von Netzdiensten von dedizierter Hardware genannt. | Standard (ETSI) |
+
+### 1.4 Managed Services und Cloud (Gesamtbild)
+
+| Technologie | Kontext auf der Webseite | Typ |
+|---|---|---|
+| **OpenStack** | Neben DVC und SCS als einzuhaltender Cloud-Standard genannt. | Plattform / Produkt |
+| **Sovereign Cloud Stack (SCS)** | Neben DVC und OpenStack genannt. | Standard / Plattform |
+| **EVB-IT** | Als Beschaffungsrahmen fur IT der offentlichen Verwaltung genannt. | Governance / Recht |
+
+### 1.5 IT-Sicherheit (Gesamtbild)
+
+| Technologie | Kontext auf der Webseite | Typ |
+|---|---|---|
+| **BSI IT-Grundschutz** | Als verbindliche Sicherheitsbasislinie genannt. | Framework |
+| **BSI Technische Richtlinien (TR)** | Als verbindliche Compliance-Standards genannt. | Framework |
+| **C5-Katalog** | Als verbindlich fur Cloud-Dienste-Sicherheit genannt. | Framework |
+
+### 1.6 Portfolio / Basisdienste (Gesamtbild)
+
+| Technologie | Kontext auf der Webseite | Typ |
+|---|---|---|
+| **EUDI-Wallet** | Unter dem Basisdienst "Vertrauen" aufgefuhrt. | Produkt / Standard |
+| **FIT-Connect** | Unter dem Basisdienst "Datenaustausch" aufgefuhrt. | Produkt |
+| **NOOTS** | Unter dem Basisdienst "Datenaustausch" aufgefuhrt. | Produkt |
+| **ePayBL / ZBDS** | Unter dem Basisdienst "Bezahlen" aufgefuhrt. | Produkt |
+
+---
+
+## 2. Auf der Webseite nicht erwahnt, aber begruendet
+
+Diese Technologien fehlen sowohl in der Landkarte als auch im Webseiten-Text,
+sind aber durch die Architekturprinzipien des Stacks (API-First, Zero-Trust,
+DevSecOps Only, Made in EU First) und die erklarten Schichtenmodell-
+Unterkategorien (Monitoring, Logging, Observability, Laufzeit, Berechnung,
+Speicher usw.) begruendet.
+
+### 2.1 Beobachtbarkeit und Monitoring
+
+Das Schichtenmodell listet "Beobachtung (Monitoring, Observation)" und
+"Protokollierung" (Logging) unter Managed Services. Das Gesamtbild fordert
+"Monitoring-, Logging- und Observability-Mechanismen." Nirgendwo werden
+konkrete Produkte genannt.
+
+| Technologie | Begruendung |
+|---|---|
+| **OpenTelemetry** | CNCF-Standard fur einheitliche Traces, Metriken und Logs. |
+| **Prometheus** | Zeitreihen-Metriken und Alerting (CNCF graduated). |
+| **Grafana** | Visualisierung und Dashboarding fur Metriken und Logs. |
+| **Jaeger** | Verteiltes Tracing fur Microservices (CNCF graduated). |
+| **Fluentd / Fluent Bit** | Log-Sammlung und -Weiterleitung (CNCF graduated). |
+| **ELK / OpenSearch** | Log-Analytik und Volltextsuche. |
+
+### 2.2 Infrastructure as Code
+
+IaC wird als Prinzip genannt, aber kein konkretes Werkzeug ist aufgefuhrt.
+
+| Technologie | Begruendung |
+|---|---|
+| **OpenTofu / Terraform** | Deklarative Infrastruktur-Provisionierung. OpenTofu ist der Open-Source-Fork (Linux Foundation). |
+| **Ansible** | Agentenloses Konfigurationsmanagement. In der deutschen Verwaltungs-IT weit verbreitet. |
+| **Helm** | Kubernetes-Paketmanager. Wesentlicher Begleiter zu K8s, das bereits auf dem Stack ist. |
+| **Pulumi** | IaC mit universellen Programmiersprachen. |
+
+### 2.3 Container- und Lieferkettensicherheit
+
+SBOM wird auf der Webseite genannt, aber die breitere Container-Lieferkette fehlt.
+
+| Technologie | Begruendung |
+|---|---|
+| **OCI (Open Container Initiative)** | Der Standard, auf dem Docker-Images und K8s-Container-Laufzeiten basieren. |
+| **Sigstore / Cosign** | Signierung und Verifizierung von Container-Images. |
+| **containerd / CRI-O** | Container-Laufzeiten, von denen Kubernetes abhangt. |
+| **Notary / TUF** | Sicheres Software-Update-Framework (CNCF graduated). |
+
+### 2.4 Identitat, Zugriffsmanagement und Zero Trust
+
+Zero-Trust ist ein erklartes Architekturprinzip. Die Landkarte enthalt OAuth,
+OIDC, Kerberos, JWT und OTP, aber tiefergehendes IAM- und Zero-Trust-Werkzeug
+fehlt.
+
+| Technologie | Begruendung |
+|---|---|
+| **SAML 2.0** | Weiterhin dominant im foderierten Behorden-SSO (eIDAS, ELSTER). |
+| **FIDO2 / WebAuthn** | Passwortlose Authentifizierung. EU bewegt sich in Richtung Phishing-resistenter MFA. |
+| **SPIFFE / SPIRE** | Workload-Identitat fur Zero-Trust-Architekturen (CNCF graduated). |
+| **Keycloak** | Open-Source-IAM/SSO-Server. In der europaischen offentlichen Verwaltung weit verbreitet. |
+| **X.509 / PKI** | Zertifikatsinfrastruktur. RSA und ECIES sind gelistet, aber nicht das Zertifikats-Framework. |
+
+### 2.5 IoT-Protokolle (uber MQTT hinaus)
+
+MQTT wird auf der Webseite genannt, aber das breitere IoT-Protokoll-Okosystem fehlt.
+
+| Technologie | Begruendung |
+|---|---|
+| **AMQP 1.0** | ISO/IEC 19464 Enterprise-Message-Queuing-Standard. |
+| **CoAP (RFC 7252)** | REST-ahnliches Protokoll fur ressourcenbeschrankte IoT-Gerate. |
+| **LwM2M (OMA)** | Gerateverwaltung fur IoT-Sensorflotten in offentlicher Infrastruktur. |
+
+### 2.6 Daten-Streaming und Ereignisverarbeitung (uber Kafka hinaus)
+
+Kafka wird auf der Webseite genannt, aber das breitere Streaming-Okosystem fehlt.
+
+| Technologie | Begruendung |
+|---|---|
+| **Apache Flink** | Zustandsbehaftete Stream-Verarbeitung fur Echtzeitanalytik. |
+| **Apache Pulsar** | Mandantenfahiges, geo-repliziertes Messaging und Streaming. |
+| **NATS** | Leichtgewichtiges Cloud-natives Messaging-System (CNCF incubating). |
+
+### 2.7 Datenbanken -- Zeitreihen, Suche und Cache
+
+Das Gesamtbild erkennt den Bedarf an Standards fur Vektor-, Graphen-,
+Dokumenten- und objektorientierte Datenhaltung an. Zeitreihen-, Such- und
+Caching-Datenbanken fehlen.
+
+| Technologie | Begruendung |
+|---|---|
+| **TimescaleDB / InfluxDB** | Zeitreihendatenbanken fur IoT, Metriken und Prufprotokolle. |
+| **Elasticsearch / OpenSearch** | Volltextsuche und Analytik-Engine. |
+| **Redis / Valkey** | In-Memory-Datenspeicher / Cache. Valkey ist der Open-Source-Fork. |
+| **etcd** | Verteilter Key-Value-Speicher. Kubernetes selbst basiert darauf. |
+
+### 2.8 Edge Computing
+
+| Technologie | Begruendung |
+|---|---|
+| **KubeEdge** | CNCF-Projekt zur Erweiterung von K8s auf Edge-Knoten. |
+| **K3s** | Leichtgewichtige Kubernetes-Distribution fur Edge- und IoT-Umgebungen. |
+| **EdgeX Foundry** | Open-Source-IoT-Edge-Plattform (Linux Foundation). |
+
+### 2.9 Europaische Souveranitat und Governance-Frameworks
+
+| Technologie | Begruendung |
+|---|---|
+| **Gaia-X** | Europaisches Datensouveranitats-Framework. Deutschland ist Mitinitiator. |
+| **IDSA (International Data Spaces)** | Datensouveranitats-Architektur mit Unterstutzung der Bundesregierung. |
+| **Open Policy Agent (OPA)** | CNCF graduated Policy-Engine. Passt zum Policy-as-Code-Ziel. |
+
+### 2.10 Weitere bemerkenswerte Abwesenheiten
+
+| Technologie | Begruendung |
+|---|---|
+| **Linux** | Android und iOS als mobile Betriebssysteme gelistet, aber das dominierende Server-/Cloud-OS fehlt. |
+| **SSH / SFTP** | FTPS ist gelistet, aber nicht SSH-basierter Dateizugriff oder Secure Shell. |
+| **WireGuard** | Modernes VPN-Protokoll (Linux-Kernel-nativ). IPSec ist gelistet, aber WireGuard wird zunehmend bevorzugt. |
+| **Matrix-Protokoll** | Dezentrales, Ende-zu-Ende-verschlusseltes Messaging. Bereits von der Bundeswehr (BwMessenger) und der franzosischen Regierung (Tchap) genutzt. |
+| **WebAssembly (Wasm)** | W3C-Standard fur portable, sandboxed Ausfuhrung. Browser-Engines sind gelistet, aber nicht Wasm. |
+| **WebRTC** | Echtzeit-Browser-Kommunikation fur Videokonferenzen und Burgerdienste. |
+| **HTML** | Die grundlegende Web-Auszeichnungssprache. CSS ist gelistet, aber HTML nicht. |
+| **DNS-over-HTTPS / DNS-over-TLS** | Verschlusselte DNS-Varianten. DNS ist auf der Landkarte, verschlusselte Formen nicht. |
+| **S/MIME** | E-Mail-Signierung/-Verschlusselung. Erganzt das gelistete SMTPS. |
