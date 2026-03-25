@@ -247,7 +247,139 @@ This is a critical operational gap:
 | **Vulnerability scanning** | No host vulnerability scanner. Examples: OpenVAS/Greenbone, Trivy (also covers containers). Required by NIS2 and BSI IT-Grundschutz. |
 | **Backup & recovery** | The layer model lists "Sicherung und Wiederherstellung" but no products are assigned. Examples: Bareos, BorgBackup, Restic, Velero (for Kubernetes). |
 
-### 2.12 Other Notable Absences
+### 2.12 Testing Frameworks
+
+The landscape lists **Selenium** (browser automation) and nothing else for
+testing. The DevSecOps Only architecture principle explicitly requires
+continuous testing as part of delivery pipelines. Multiple community issues
+(#475, #496) independently identified this gap.
+
+Without testing tooling the stack cannot claim to be DevSecOps -- it is at
+best DevSec.
+
+| Technology | Rationale |
+|---|---|
+| **JUnit / TestNG** | Unit testing for the JVM. The most fundamental testing layer. Every CI pipeline on the landscape (Jenkins, GitLab CI, GitHub Actions) is expected to run unit tests, but the stack names no unit testing framework. |
+| **Testcontainers** | Integration testing with real dependencies (databases, message brokers) in disposable containers. Directly complements the stack's container orchestration focus. |
+| **Playwright** | Cross-browser E2E testing from Microsoft. Newer and more capable than the listed Selenium. Community issues #475 and #496 specifically request it. |
+| **k6** | Load and performance testing (Grafana Labs, open source). No performance testing tooling exists on the landscape at all. Community issues #475 and #496 specifically request it. |
+| **Chaos Mesh** | Chaos engineering for Kubernetes (CNCF incubating). Tests resilience by injecting failures into running clusters. Community issue #475 specifically requests it. |
+| **pytest** | The dominant Python testing framework. Python is widely used in government data science, AI/ML, and automation. |
+| **SonarQube / Semgrep** | Static analysis and code quality. Listed in Section 3 (compliance) under SAST/DAST but equally relevant here as testing infrastructure. |
+
+### 2.13 Virtualisation / Hypervisors
+
+The landscape covers container orchestration (Kubernetes, Docker Swarm, OKD,
+Nomad, Rancher) but the virtualisation layer beneath it is entirely absent.
+Containers run on virtual machines in nearly every production deployment.
+The Gesamtbild names NFV (Network Function Virtualisation) but no
+hypervisors.
+
+Issue #229 (ALASCA-FOCIS, 8 upvotes) documents this gap thoroughly: the
+IaaS layer -- where VMs are provisioned and managed -- has no representation
+on the landscape.
+
+| Technology | Rationale |
+|---|---|
+| **KVM / QEMU** | The Linux kernel's built-in hypervisor. KVM is the virtualisation engine under OpenStack, Proxmox, and most European sovereign cloud offerings. It is to virtualisation what Linux is to containers -- the invisible foundation the stack refuses to name. |
+| **Proxmox VE** | Open-source virtualisation management platform built on KVM/QEMU and LXC. European company (Proxmox Server Solutions GmbH, Vienna). Widely deployed in German municipal IT and universities. Community issue #229 specifically names it. |
+| **libvirt** | The standard management API for KVM, QEMU, Xen, and LXC. Used by virtually every virtualisation management tool on Linux. |
+| **Xen** | Alternative open-source hypervisor (Linux Foundation). Used in AWS (Nitro is Xen-derived) and some European cloud providers. |
+
+### 2.14 Container / OCI Registries
+
+The landscape includes container orchestration, container runtimes are in
+our Section 2.3, and SBOM/supply-chain signing is discussed -- but there is
+no container registry. A registry is where container images are stored,
+scanned, signed, and distributed. Without one, the supply chain has no
+warehouse.
+
+IT-Referat München (issue #328) independently identified this gap.
+
+| Technology | Rationale |
+|---|---|
+| **Harbor** | CNCF graduated container registry with built-in vulnerability scanning (Trivy), image signing, replication, and RBAC. The most feature-complete open-source registry. Community issue #229 specifically names it. |
+| **GitLab Container Registry** | Integrated with GitLab (already on the landscape as a CI/CD tool). Zero additional infrastructure for teams already using GitLab. |
+| **Zot** | Lightweight OCI-native registry (Linux Foundation). Minimal footprint, suitable for edge and air-gapped environments. |
+| **Docker Hub / registry** | The reference OCI registry implementation. While Docker Hub is a hosted service, the open-source `registry` can be self-hosted. |
+
+### 2.15 Project Management
+
+The landscape contains no project management tooling. Government IT teams
+need to plan, track, and report on work -- this is a fundamental operational
+capability.
+
+Issue #428 (Cloudogu) highlights the approaching end of Atlassian Data
+Center on-premises licences as a sovereignty pressure point: many government
+agencies currently depend on Jira/Confluence and need open-source
+alternatives.
+
+| Technology | Rationale |
+|---|---|
+| **OpenProject** | Open-source project management built in Germany (OpenProject GmbH, Berlin). Gantt charts, agile boards, time tracking, BIM integration. Already used by several German federal and state agencies. |
+| **Redmine** | Mature open-source project management with issue tracking, wiki, and time tracking. Long track record in European public sector. |
+| **Taiga** | Open-source agile project management (Kanban/Scrum). |
+| **Plane** | Modern open-source project management alternative. |
+
+### 2.16 Certificate Management
+
+The landscape lists cryptographic algorithms (RSA, ECIES, AES) and transport
+security (TLS) but has no tooling for the certificate lifecycle:
+provisioning, renewal, revocation, and rotation of TLS certificates and PKI
+infrastructure.
+
+Multiple community issues (#475, #496) identify this gap. The stack's own
+crypto-agility principle (preparing for post-quantum cryptography) makes
+automated certificate management even more critical -- manual cert rotation
+at scale during a crypto transition is not feasible.
+
+| Technology | Rationale |
+|---|---|
+| **cert-manager** | Kubernetes-native certificate management (CNCF graduated). Automates provisioning and renewal of TLS certificates from Let's Encrypt, Vault, Venafi, or internal CAs. Community issues #475 and #496 specifically request it. |
+| **step-ca** | Open-source online Certificate Authority from Smallstep. Lightweight internal PKI for zero-trust architectures. Issues ACME, SSH, and X.509 certificates. |
+| **CFSSL** | Cloudflare's open-source PKI toolkit. JSON-based CA suitable for programmatic cert issuance. |
+| **Boulder** | The CA software that powers Let's Encrypt. Can be self-hosted for internal ACME infrastructure. |
+
+### 2.17 Distributed Storage
+
+The landscape includes databases (PostgreSQL, MySQL, MongoDB, etc.) but no
+distributed storage systems. Kubernetes persistent volumes, OpenStack block
+and object storage, and backup systems all depend on a storage layer that
+is entirely absent.
+
+| Technology | Rationale |
+|---|---|
+| **Ceph** | The dominant open-source distributed storage platform (block, object, and file). Underlies OpenStack (Cinder/Swift) and Kubernetes (Rook-Ceph). Community issue #229 specifically names it. If the stack acknowledges Kubernetes and aspires to OpenStack/SCS, it implicitly depends on Ceph but refuses to name it. |
+| **Garage** | S3-compatible distributed object storage designed from the ground up for geo-distributed deployments. Unlike systems where replication is bolted on after the fact, Garage's architecture assumes nodes are spread across sites with variable latency. Lightweight, self-contained, and suitable for sovereign multi-site storage without depending on a single data centre. |
+| **MinIO** | High-performance S3-compatible object storage. Widely used for Kubernetes-native storage and data lake backends. |
+| **Longhorn** | CNCF incubating distributed block storage for Kubernetes. Lightweight alternative to Ceph for smaller K8s clusters. |
+| **SeaweedFS** | Distributed file system and object store optimised for high volume small files. |
+
+### 2.18 Accessibility Testing Tools
+
+The Gesamtbild names PDF/UA as an accessibility standard. The website itself
+has an accessibility statement (Erklärung zur Barrierefreiheit) referencing
+BITV 2.0 and EN 301 549. The BFSG (Barrierefreiheitsstärkungsgesetz) takes
+effect on 28 June 2025, extending accessibility requirements to digital
+products and services.
+
+Despite all this, the landscape contains no accessibility testing tooling.
+Mandating accessibility without providing the means to verify it is an
+unfunded mandate.
+
+Issue #475 identifies this gap. Our compliance analysis
+(`COMPLIANCE-REQUIREMENTS.md` Section 6.4) notes that BFSG/BITV 2.0 are
+applicable regulations with no corresponding technology on the landscape.
+
+| Technology | Rationale |
+|---|---|
+| **axe-core** | The most widely used accessibility testing engine (Deque Systems). Runs in browsers and CI pipelines. Tests against WCAG 2.1/2.2 and EN 301 549. |
+| **Pa11y** | Open-source automated accessibility testing. CLI and CI integration for WCAG compliance checking. |
+| **Lighthouse** | Google's web auditing tool. Includes accessibility scoring based on axe-core. Built into Chrome DevTools. |
+| **WAVE** | Web Accessibility Evaluation Tool. Browser extension and API for manual and automated testing. |
+| **PDF Accessibility Checker (PAC)** | Tests PDF documents against PDF/UA (ISO 14289). Essential given the Gesamtbild's explicit mention of PDF/UA. |
+
+### 2.19 Other Notable Absences
 
 | Technology | Rationale |
 |---|---|
@@ -259,6 +391,34 @@ This is a critical operational gap:
 | **HTML** | The fundamental web markup language. CSS is listed but HTML is not. |
 | **DNS-over-HTTPS / DNS-over-TLS** | Encrypted DNS variants. DNS is on the landscape but encrypted forms are not. |
 | **S/MIME** | Email signing/encryption. Complements the listed SMTPS. |
+
+### 2.20 Platform Engineering / Internal Developer Portals
+
+The stack lists Kubernetes, CI/CD tools (Jenkins, GitLab, GitHub Actions),
+and container orchestration -- but nothing for the platform engineering
+layer that sits between infrastructure and application developers.
+
+In a "Managed Services Only" architecture (the stack's own declared
+principle), developers should not be wiring together Kubernetes, Helm,
+Terraform, monitoring, and secrets management by hand. They should be
+consuming self-service abstractions through an Internal Developer Platform
+(IDP). This is the operational translation of the Managed Services
+principle -- without it, every team reinvents the same glue, and the stack
+remains a catalogue rather than a usable platform.
+
+Community issue #475 argues that listing technologies without deployment
+context creates a false sense of readiness. Cloudogu (#428) proposes
+"Golden Path" reference architectures. Both are describing the need for
+platform engineering without using the term.
+
+| Technology | Rationale |
+|---|---|
+| **Backstage** | Developer portal from Spotify (CNCF incubating). Service catalogue, software templates, TechDocs, and a plugin ecosystem. The leading open-source IDP. Provides the "single pane of glass" for discovering, creating, and managing services. |
+| **Crossplane** | Kubernetes-native infrastructure abstraction (CNCF incubating). Lets platform teams define self-service APIs for cloud resources (databases, storage, queues) that developers consume via standard Kubernetes manifests. Decouples "what I need" from "how it's provisioned." |
+| **Kratix** | Platform-as-a-product framework. Enables platform teams to define and offer composable "Promises" (self-service capabilities) to development teams. |
+| **Argo CD / Flux** | GitOps continuous delivery for Kubernetes (both CNCF graduated/incubating). The delivery mechanism for platform-managed deployments. Munich IT-Referat (#319) specifically names Argo CD and Flux. |
+| **Kustomize** | Kubernetes-native configuration management. Template-free customisation of manifests. Munich IT-Referat (#319) specifically names it alongside Helm. |
+| **Score** | Open-source workload specification (Humanitec). Developer-centric descriptor that abstracts away platform-specific details, enabling portability across environments. |
 
 ---
 

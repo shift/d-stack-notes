@@ -186,7 +186,7 @@ Community issues identified technologies we did not cover:
 | **KERN UX** | #467 | UX standard for German public administration. |
 | **GA-Lotse** | #496 | Inter-agency process platform already on openCode. |
 | **IronCalc** | #484 | Sovereign spreadsheet calculation engine. |
-| **GrapheneOS / LineageOS / F-Droid** | #500 | Sovereign mobile OS alternatives to Android/iOS. |
+| **F-Droid** | #500 | Sovereign open-source app distribution for Android. Legitimate alternative to Google Play for government-managed devices. |
 | **OpenProject / Redmine** | #428 | Project management. No PM tools on the landscape. |
 | **BlueSpice / XWiki** | #428 | Knowledge management / wikis. |
 | **Docling / Langflow** | #710 | AI document processing and workflow frameworks. |
@@ -262,12 +262,26 @@ our analysis:
 | **Certificate management** (cert-manager) | Multiple issues. Critical for TLS/PKI lifecycle. |
 | **Distributed storage** (Ceph) | Underlies OpenStack and Kubernetes storage. |
 | **Accessibility testing tools** | Identified in #475 and our compliance doc but not in gap analysis. |
-| **Sovereign mobile alternatives** | Issue #500 (GrapheneOS, LineageOS, F-Droid) |
+| **Sovereign app distribution** | Issue #500 (F-Droid). GrapheneOS and LineageOS from the same issue are out of scope -- most government users cannot flash custom ROMs onto managed devices, and mobile OS choice is not a government technology stack responsibility. F-Droid as an app store alternative remains relevant. |
 
 ### 4.3 Process Observations
 
-1. **Issue triage is minimal.** Of 707 open issues, very few have labels or
-   assignees. The team appears to be collecting feedback without processing it.
+1. **Issue triage is minimal -- and that is a contradiction.** Of 707 open
+   issues, very few have labels or assignees. The D-Stack actively
+   solicited this feedback: two public consultation rounds invited
+   developers, government agencies, and industry associations to
+   contribute. The Beteiligung page explicitly encourages participation.
+   The result is 707 issues that are demonstrably not being processed.
+   Bug reports like the "NQdrant" typo (#77) sit open for 5+ months.
+   Misclassifications like PostgreSQL (#542) sit open for 3+ months. The
+   private landscape repo (#24, #48, #99) has been reported three times
+   over 5 months without resolution -- and a team member's response
+   ("works for me") suggests the report was not understood. Asking for
+   input and then not processing it is worse than not asking at all: it
+   erodes the trust of the practitioners the D-Stack depends on for
+   legitimacy. If the team lacks capacity to triage, it should say so
+   publicly and set expectations rather than letting issues accumulate
+   silently.
 
 2. **The landscape repo being private contradicts stated principles.** The
    D-Stack mandates open source preference and transparency, yet its own

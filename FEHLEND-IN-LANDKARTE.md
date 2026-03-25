@@ -254,7 +254,141 @@ Dies ist eine kritische betriebliche Lucke:
 | **Schwachstellenscanning** | Kein Host-Schwachstellenscanner. Beispiele: OpenVAS/Greenbone, Trivy (deckt auch Container ab). Gefordert durch NIS2 und BSI IT-Grundschutz. |
 | **Sicherung und Wiederherstellung** | Das Schichtenmodell listet "Sicherung und Wiederherstellung", aber es sind keine Produkte zugeordnet. Beispiele: Bareos, BorgBackup, Restic, Velero (fur Kubernetes). |
 
-### 2.12 Weitere bemerkenswerte Abwesenheiten
+### 2.12 Testframeworks
+
+Die Landkarte listet **Selenium** (Browser-Automatisierung) und nichts
+weiteres zum Thema Testen. Das Architekturprinzip DevSecOps Only fordert
+explizit kontinuierliches Testen als Teil der Delivery-Pipelines. Mehrere
+Community-Issues (#475, #496) haben diese Lucke unabhangig voneinander
+identifiziert.
+
+Ohne Test-Werkzeuge kann der Stack nicht beanspruchen, DevSecOps zu sein --
+er ist bestenfalls DevSec.
+
+| Technologie | Begruendung |
+|---|---|
+| **JUnit / TestNG** | Unit-Testing fur die JVM. Die grundlegendste Testebene. Jede CI-Pipeline auf der Landkarte (Jenkins, GitLab CI, GitHub Actions) wird erwartet, Unit-Tests auszufuhren, aber der Stack benennt kein Unit-Test-Framework. |
+| **Testcontainers** | Integrationstests mit realen Abhangigkeiten (Datenbanken, Message Broker) in Einweg-Containern. Erganzt direkt den Container-Orchestrierungs-Fokus des Stacks. |
+| **Playwright** | Cross-Browser-E2E-Tests von Microsoft. Neuer und leistungsfahiger als das gelistete Selenium. Community-Issues #475 und #496 fordern es spezifisch an. |
+| **k6** | Last- und Performance-Tests (Grafana Labs, Open Source). Keinerlei Performance-Test-Werkzeuge existieren auf der Landkarte. Community-Issues #475 und #496 fordern es spezifisch an. |
+| **Chaos Mesh** | Chaos Engineering fur Kubernetes (CNCF incubating). Testet Resilienz durch Einspeisung von Fehlern in laufende Cluster. Community-Issue #475 fordert es spezifisch an. |
+| **pytest** | Das dominierende Python-Testframework. Python ist in der Verwaltung fur Data Science, KI/ML und Automatisierung weit verbreitet. |
+| **SonarQube / Semgrep** | Statische Analyse und Codequalitat. In Abschnitt 3 (Compliance) unter SAST/DAST gelistet, aber ebenso relevant als Testinfrastruktur. |
+
+### 2.13 Virtualisierung / Hypervisoren
+
+Die Landkarte umfasst Container-Orchestrierung (Kubernetes, Docker Swarm,
+OKD, Nomad, Rancher), aber die darunter liegende Virtualisierungsschicht
+fehlt vollstandig. Container laufen in nahezu jedem Produktions-Deployment
+auf virtuellen Maschinen. Das Gesamtbild nennt NFV (Network Function
+Virtualisation), aber keine Hypervisoren.
+
+Issue #229 (ALASCA-FOCIS, 8 Upvotes) dokumentiert diese Lucke grundlich:
+Die IaaS-Schicht -- in der VMs provisioniert und verwaltet werden -- hat
+keine Reprasentation auf der Landkarte.
+
+| Technologie | Begruendung |
+|---|---|
+| **KVM / QEMU** | Der im Linux-Kernel integrierte Hypervisor. KVM ist die Virtualisierungs-Engine unter OpenStack, Proxmox und den meisten europaischen souveranen Cloud-Angeboten. KVM ist fur die Virtualisierung, was Linux fur Container ist -- das unsichtbare Fundament, das der Stack nicht benennen will. |
+| **Proxmox VE** | Open-Source-Virtualisierungsmanagement-Plattform auf Basis von KVM/QEMU und LXC. Europaisches Unternehmen (Proxmox Server Solutions GmbH, Wien). Weit verbreitet in deutscher kommunaler IT und an Universitaten. Community-Issue #229 benennt es spezifisch. |
+| **libvirt** | Die Standard-Management-API fur KVM, QEMU, Xen und LXC. Wird von praktisch jedem Virtualisierungsmanagement-Werkzeug unter Linux genutzt. |
+| **Xen** | Alternativer Open-Source-Hypervisor (Linux Foundation). Verwendet in AWS (Nitro ist Xen-abgeleitet) und einigen europaischen Cloud-Anbietern. |
+
+### 2.14 Container- / OCI-Registries
+
+Die Landkarte enthalt Container-Orchestrierung, Container-Laufzeiten sind in
+unserem Abschnitt 2.3, und SBOM-/Lieferkettensignierung wird diskutiert --
+aber es gibt keine Container-Registry. Eine Registry ist der Ort, an dem
+Container-Images gespeichert, gescannt, signiert und verteilt werden. Ohne
+sie hat die Lieferkette kein Lager.
+
+Das IT-Referat Munchen (Issue #328) hat diese Lucke unabhangig identifiziert.
+
+| Technologie | Begruendung |
+|---|---|
+| **Harbor** | CNCF graduated Container-Registry mit integriertem Schwachstellenscanning (Trivy), Image-Signierung, Replikation und RBAC. Die funktional vollstandigste Open-Source-Registry. Community-Issue #229 benennt sie spezifisch. |
+| **GitLab Container Registry** | Integriert mit GitLab (bereits auf der Landkarte als CI/CD-Werkzeug). Keine zusatzliche Infrastruktur fur Teams, die GitLab bereits nutzen. |
+| **Zot** | Leichtgewichtige OCI-native Registry (Linux Foundation). Minimaler Footprint, geeignet fur Edge- und Air-Gapped-Umgebungen. |
+| **Docker Hub / registry** | Die OCI-Referenz-Registry-Implementierung. Wahrend Docker Hub ein gehosteter Dienst ist, kann die Open-Source-`registry` selbst betrieben werden. |
+
+### 2.15 Projektmanagement
+
+Die Landkarte enthalt kein Projektmanagement-Werkzeug. IT-Teams der
+offentlichen Verwaltung mussen Arbeit planen, verfolgen und berichten --
+dies ist eine grundlegende betriebliche Fahigkeit.
+
+Issue #428 (Cloudogu) hebt das nahende Ende der Atlassian-Data-Center-
+On-Premises-Lizenzen als Souveranitatsdruck hervor: Viele Behorden hangen
+derzeit von Jira/Confluence ab und brauchen Open-Source-Alternativen.
+
+| Technologie | Begruendung |
+|---|---|
+| **OpenProject** | Open-Source-Projektmanagement, entwickelt in Deutschland (OpenProject GmbH, Berlin). Gantt-Diagramme, agile Boards, Zeiterfassung, BIM-Integration. Bereits bei mehreren Bundes- und Landesbehorden im Einsatz. |
+| **Redmine** | Ausgereiftes Open-Source-Projektmanagement mit Issue-Tracking, Wiki und Zeiterfassung. Langjahrige Erfolgsbilanz im europaischen offentlichen Sektor. |
+| **Taiga** | Open-Source agiles Projektmanagement (Kanban/Scrum). |
+| **Plane** | Moderne Open-Source-Projektmanagement-Alternative. |
+
+### 2.16 Zertifikatsmanagement
+
+Die Landkarte listet kryptografische Algorithmen (RSA, ECIES, AES) und
+Transportsicherheit (TLS), aber kein Werkzeug fur den Zertifikats-
+Lebenszyklus: Bereitstellung, Erneuerung, Widerruf und Rotation von
+TLS-Zertifikaten und PKI-Infrastruktur.
+
+Mehrere Community-Issues (#475, #496) identifizieren diese Lucke. Das
+eigene Kryptoagilitats-Prinzip des Stacks (Vorbereitung auf
+Post-Quanten-Kryptographie) macht automatisiertes Zertifikatsmanagement
+noch kritischer -- manuelle Zertifikatsrotation im grossen Massstab wahrend
+einer Krypto-Transition ist nicht machbar.
+
+| Technologie | Begruendung |
+|---|---|
+| **cert-manager** | Kubernetes-natives Zertifikatsmanagement (CNCF graduated). Automatisiert Bereitstellung und Erneuerung von TLS-Zertifikaten von Let's Encrypt, Vault, Venafi oder internen CAs. Community-Issues #475 und #496 fordern es spezifisch an. |
+| **step-ca** | Open-Source-Online-Zertifizierungsstelle von Smallstep. Leichtgewichtige interne PKI fur Zero-Trust-Architekturen. Stellt ACME-, SSH- und X.509-Zertifikate aus. |
+| **CFSSL** | Cloudflares Open-Source-PKI-Toolkit. JSON-basierte CA fur programmatische Zertifikatsausstellung. |
+| **Boulder** | Die CA-Software, die Let's Encrypt betreibt. Kann fur interne ACME-Infrastruktur selbst gehostet werden. |
+
+### 2.17 Verteilter Speicher
+
+Die Landkarte enthalt Datenbanken (PostgreSQL, MySQL, MongoDB usw.), aber
+keine verteilten Speichersysteme. Kubernetes Persistent Volumes, OpenStack
+Block- und Objektspeicher sowie Backup-Systeme hangen alle von einer
+Speicherschicht ab, die vollstandig fehlt.
+
+| Technologie | Begruendung |
+|---|---|
+| **Ceph** | Die dominierende Open-Source-Plattform fur verteilten Speicher (Block, Objekt und Datei). Grundlage von OpenStack (Cinder/Swift) und Kubernetes (Rook-Ceph). Community-Issue #229 benennt es spezifisch. Wenn der Stack Kubernetes anerkennt und OpenStack/SCS anstrebt, hangt er implizit von Ceph ab, weigert sich aber, es zu benennen. |
+| **Garage** | S3-kompatibler verteilter Objektspeicher, der von Grund auf fur geo-verteilte Deployments konzipiert wurde. Anders als Systeme, bei denen Replikation nachtraglich angebaut wurde, geht Garages Architektur davon aus, dass Knoten uber Standorte mit variabler Latenz verteilt sind. Leichtgewichtig, eigenstandig und geeignet fur souveranen Multi-Site-Speicher ohne Abhangigkeit von einem einzelnen Rechenzentrum. |
+| **MinIO** | Hochperformanter S3-kompatibler Objektspeicher. Weit verbreitet fur Kubernetes-nativen Speicher und Data-Lake-Backends. |
+| **Longhorn** | CNCF incubating verteilter Blockspeicher fur Kubernetes. Leichtgewichtige Alternative zu Ceph fur kleinere K8s-Cluster. |
+| **SeaweedFS** | Verteiltes Dateisystem und Objektspeicher, optimiert fur grosse Mengen kleiner Dateien. |
+
+### 2.18 Barrierefreiheits-Testwerkzeuge
+
+Das Gesamtbild nennt PDF/UA als Barrierefreiheitsstandard. Die Webseite
+selbst hat eine Erklarung zur Barrierefreiheit mit Verweis auf BITV 2.0
+und EN 301 549. Das BFSG (Barrierefreiheitsstarkungsgesetz) tritt am 28.
+Juni 2025 in Kraft und erweitert die Barrierefreiheitsanforderungen auf
+digitale Produkte und Dienstleistungen.
+
+Trotz alledem enthalt die Landkarte keine Barrierefreiheits-Testwerkzeuge.
+Barrierefreiheit vorzuschreiben, ohne die Mittel zu ihrer Uberprufung
+bereitzustellen, ist ein ungedecktes Mandat.
+
+Issue #475 identifiziert diese Lucke. Unsere Compliance-Analyse
+(`COMPLIANCE-ANFORDERUNGEN.md` Abschnitt 6.4) stellt fest, dass BFSG/BITV
+2.0 anwendbare Vorschriften ohne entsprechende Technologie auf der
+Landkarte sind.
+
+| Technologie | Begruendung |
+|---|---|
+| **axe-core** | Die am weitesten verbreitete Barrierefreiheits-Test-Engine (Deque Systems). Lauft in Browsern und CI-Pipelines. Testet gegen WCAG 2.1/2.2 und EN 301 549. |
+| **Pa11y** | Open-Source automatisierte Barrierefreiheitstests. CLI- und CI-Integration fur WCAG-Compliance-Prufung. |
+| **Lighthouse** | Googles Web-Auditing-Werkzeug. Enthalt Barrierefreiheits-Scoring basierend auf axe-core. In Chrome DevTools integriert. |
+| **WAVE** | Web Accessibility Evaluation Tool. Browser-Erweiterung und API fur manuelle und automatisierte Tests. |
+| **PDF Accessibility Checker (PAC)** | Testet PDF-Dokumente gegen PDF/UA (ISO 14289). Unerlasslich angesichts der expliziten Nennung von PDF/UA im Gesamtbild. |
+
+### 2.19 Weitere bemerkenswerte Abwesenheiten
 
 | Technologie | Begruendung |
 |---|---|
@@ -266,6 +400,36 @@ Dies ist eine kritische betriebliche Lucke:
 | **HTML** | Die grundlegende Web-Auszeichnungssprache. CSS ist gelistet, aber HTML nicht. |
 | **DNS-over-HTTPS / DNS-over-TLS** | Verschlusselte DNS-Varianten. DNS ist auf der Landkarte, verschlusselte Formen nicht. |
 | **S/MIME** | E-Mail-Signierung/-Verschlusselung. Erganzt das gelistete SMTPS. |
+
+### 2.20 Plattform-Engineering / Interne Entwicklerportale
+
+Der Stack listet Kubernetes, CI/CD-Werkzeuge (Jenkins, GitLab, GitHub
+Actions) und Container-Orchestrierung -- aber nichts fur die
+Plattform-Engineering-Schicht, die zwischen Infrastruktur und
+Anwendungsentwicklern liegt.
+
+In einer "Managed Services Only"-Architektur (das eigene erklarte Prinzip
+des Stacks) sollten Entwickler nicht Kubernetes, Helm, Terraform,
+Monitoring und Secrets-Management von Hand zusammenstecken. Sie sollten
+Self-Service-Abstraktionen uber eine Internal Developer Platform (IDP)
+konsumieren. Dies ist die betriebliche Umsetzung des Managed-Services-
+Prinzips -- ohne sie erfindet jedes Team denselben Klebstoff neu, und der
+Stack bleibt ein Katalog statt einer nutzbaren Plattform.
+
+Community-Issue #475 argumentiert, dass das Auflisten von Technologien ohne
+Deployment-Kontext ein falsches Gefuhl der Einsatzbereitschaft erzeugt.
+Cloudogu (#428) schlagt "Golden Path"-Referenzarchitekturen vor. Beide
+beschreiben den Bedarf an Plattform-Engineering, ohne den Begriff zu
+verwenden.
+
+| Technologie | Begruendung |
+|---|---|
+| **Backstage** | Entwicklerportal von Spotify (CNCF incubating). Service-Katalog, Software-Templates, TechDocs und ein Plugin-Okosystem. Die fuhrende Open-Source-IDP. Bietet das "Single Pane of Glass" zum Entdecken, Erstellen und Verwalten von Diensten. |
+| **Crossplane** | Kubernetes-native Infrastrukturabstraktion (CNCF incubating). Ermoglicht Plattformteams die Definition von Self-Service-APIs fur Cloud-Ressourcen (Datenbanken, Speicher, Queues), die Entwickler uber Standard-Kubernetes-Manifeste konsumieren. Entkoppelt "was ich brauche" von "wie es provisioniert wird." |
+| **Kratix** | Platform-as-a-Product-Framework. Ermoglicht Plattformteams die Definition und das Angebot komponierbarer "Promises" (Self-Service-Fahigkeiten) an Entwicklungsteams. |
+| **Argo CD / Flux** | GitOps Continuous Delivery fur Kubernetes (beide CNCF graduated/incubating). Der Auslieferungsmechanismus fur plattformverwaltete Deployments. Munchner IT-Referat (#319) benennt Argo CD und Flux spezifisch. |
+| **Kustomize** | Kubernetes-natives Konfigurationsmanagement. Vorlagenfreie Anpassung von Manifesten. Munchner IT-Referat (#319) benennt es spezifisch neben Helm. |
+| **Score** | Open-Source-Workload-Spezifikation (Humanitec). Entwicklerzentrierter Deskriptor, der plattformspezifische Details abstrahiert und Portabilitat uber Umgebungen hinweg ermoglicht. |
 
 ---
 

@@ -190,7 +190,7 @@ Community-Issues identifizierten Technologien, die wir nicht abgedeckt haben:
 | **KERN UX** | #467 | UX-Standard fur die deutsche offentliche Verwaltung. |
 | **GA-Lotse** | #496 | Behordenubergreifende Prozessplattform, bereits auf openCode. |
 | **IronCalc** | #484 | Souverane Tabellenkalkulationsengine. |
-| **GrapheneOS / LineageOS / F-Droid** | #500 | Souverane mobile OS-Alternativen zu Android/iOS. |
+| **F-Droid** | #500 | Souverane Open-Source-App-Distribution fur Android. Legitime Alternative zu Google Play fur behordenverwaltete Gerate. |
 | **OpenProject / Redmine** | #428 | Projektmanagement. Keine PM-Werkzeuge auf der Landkarte. |
 | **BlueSpice / XWiki** | #428 | Wissensmanagement / Wikis. |
 | **Docling / Langflow** | #710 | KI-Dokumentenverarbeitung und Workflow-Frameworks. |
@@ -266,13 +266,28 @@ Analyse in Betracht gezogen werden:
 | **Zertifikatsmanagement** (cert-manager) | Mehrere Issues. Kritisch fur TLS-/PKI-Lebenszyklus. |
 | **Verteilter Speicher** (Ceph) | Grundlage fur OpenStack- und Kubernetes-Speicher. |
 | **Barrierefreiheits-Testwerkzeuge** | In #475 und unserer Compliance-Dokumentation identifiziert, aber nicht in der Luckenanalyse. |
-| **Souverane mobile Alternativen** | Issue #500 (GrapheneOS, LineageOS, F-Droid) |
+| **Souverane App-Distribution** | Issue #500 (F-Droid). GrapheneOS und LineageOS aus demselben Issue sind ausserhalb des Rahmens -- die meisten Behordenmitarbeiter konnen keine Custom-ROMs auf verwaltete Gerate flashen, und die Wahl des mobilen Betriebssystems ist keine Verantwortung des staatlichen Technologie-Stacks. F-Droid als App-Store-Alternative bleibt relevant. |
 
 ### 4.3 Prozessbeobachtungen
 
-1. **Issue-Triage ist minimal.** Von 707 offenen Issues haben sehr wenige
-   Labels oder Zuweisungen. Das Team scheint Feedback zu sammeln, ohne es
-   zu verarbeiten.
+1. **Issue-Triage ist minimal -- und das ist ein Widerspruch.** Von 707
+   offenen Issues haben sehr wenige Labels oder Zuweisungen. Der D-Stack
+   hat dieses Feedback aktiv eingeholt: Zwei offentliche
+   Konsultationsrunden luden Entwickler, Behorden und Branchenverbande
+   zur Mitarbeit ein. Die Beteiligungsseite ermutigt explizit zur
+   Teilnahme. Das Ergebnis sind 707 Issues, die nachweislich nicht
+   verarbeitet werden. Fehlermeldungen wie der "NQdrant"-Tippfehler (#77)
+   stehen seit uber 5 Monaten offen. Fehlklassifizierungen wie PostgreSQL
+   (#542) stehen seit uber 3 Monaten offen. Das private Landkarten-
+   Repository (#24, #48, #99) wurde dreimal uber 5 Monate gemeldet, ohne
+   dass es behoben wurde -- und die Antwort eines Teammitglieds
+   ("funktioniert bei mir") deutet darauf hin, dass die Meldung nicht
+   verstanden wurde. Feedback einzuholen und es dann nicht zu verarbeiten,
+   ist schlimmer als gar nicht zu fragen: Es untergräbt das Vertrauen der
+   Praktiker, auf die der D-Stack fur seine Legitimitat angewiesen ist.
+   Wenn dem Team die Kapazitat zur Triage fehlt, sollte es dies offentlich
+   kommunizieren und Erwartungen setzen, anstatt Issues stillschweigend
+   auflaufen zu lassen.
 
 2. **Das private Landkarten-Repository widerspricht den erklarten
    Prinzipien.** Der D-Stack schreibt Open-Source-Praferenz und Transparenz
