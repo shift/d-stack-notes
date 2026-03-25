@@ -266,3 +266,144 @@ Dies ist eine kritische betriebliche Lucke:
 | **HTML** | Die grundlegende Web-Auszeichnungssprache. CSS ist gelistet, aber HTML nicht. |
 | **DNS-over-HTTPS / DNS-over-TLS** | Verschlusselte DNS-Varianten. DNS ist auf der Landkarte, verschlusselte Formen nicht. |
 | **S/MIME** | E-Mail-Signierung/-Verschlusselung. Erganzt das gelistete SMTPS. |
+
+---
+
+## 3. Compliance-Framework-Luckenanalyse
+
+Das Gesamtbild schreibt die Einhaltung von **BSI IT-Grundschutz**, **BSI
+Technischen Richtlinien**, dem **BSI-C5-Katalog** (fur Cloud-Dienste) vor und
+verweist auf die breitere EU-Regulierungslandschaft. Der Stack unterliegt
+zudem der **EU-NIS2-Richtlinie** (die offentliche Verwaltung ist eine
+wesentliche Einrichtung) und dem **EU Cyber Resilience Act** (fur jede auf den
+EU-Markt gebrachte Software).
+
+Dieser Abschnitt gleicht die von jedem Framework geforderten technischen
+Kontrollbereiche mit den derzeit auf der Landkarte vorhandenen Technologien ab.
+
+### 3.1 Was die Landkarte bereits abdeckt
+
+| Landkarten-Bereich | Teilweise erfuellte Frameworks |
+|---|---|
+| Verschlusselungsalgorithmen (AES, RSA, ECIES, SHA, ML-KEM) | Alle 4 -- kryptografische Anforderungen |
+| Authentifizierungsprotokolle (OAuth, OIDC, JWT, Kerberos, OTP) | Alle 4 -- Authentifizierungsprotokollschicht |
+| Transportsicherheit (TLS, IPSec, QUIC) | Alle 4 -- verschlusselte Kommunikation |
+| Netzwerkprotokolle (DNS, BGP, OSPF, IPv6) | Grundschutz NET, NIS2 Netzwerksicherheit |
+| Container-Orchestrierung (Kubernetes, Docker Swarm usw.) | C5 Cloud-Architektur, Grundschutz SYS |
+| Datenbanken (PostgreSQL, MySQL, MongoDB usw.) | Grundschutz APP, C5 Datenmanagement |
+| CI/CD (Jenkins, GitLab, GitHub Actions usw.) | C5 Entwicklungssicherheit, CRA sichere Entwicklung |
+| Messaging-Sicherheit (MLS) | NIS2 sichere Kommunikation (teilweise) |
+| Konnektivitat (WiFi, Ethernet, Bluetooth, Mobilfunk) | Grundschutz NET, INF |
+
+Protokolle und Algorithmen allein erfullen diese Frameworks jedoch nicht. Jedes
+erfordert **operatives Werkzeug**, das die Kontrollen implementiert,
+durchsetzt, uberwacht und auditiert. Dieses Werkzeug fehlt nahezu vollstandig.
+
+### 3.2 BSI IT-Grundschutz-Kompendium
+
+Das Grundschutz-Kompendium ist in Baustein-Schichten (Bausteine) gegliedert.
+Die folgenden Schichten haben **keine entsprechende Technologie** auf der
+Landkarte:
+
+| Baustein-Schicht | Bereich | Was fehlt |
+|---|---|---|
+| **OPS** (Betrieb) | Patch-Management, Schwachstellenmanagement, Logging, Monitoring, Cloud-Nutzung | Kein SIEM, keine Schwachstellenscanner, kein Patch-Management, kein Konfigurationsmanagement |
+| **DER** (Detektion und Reaktion) | Angriffserkennung, Incident Response, Forensik, Auditierung | Kein IDS/IPS, kein SOAR, keine Forensik-Werkzeuge |
+| **SYS** (IT-Systeme) | Server, Clients, Mobilgerate, Virtualisierung, IoT-Gerate | Keine OS-Hartungswerkzeuge, kein MDM, keine Hypervisoren, kein Endpunktschutz |
+| **NET** (Netze) | Firewalls, VPN, WLAN-Management, Netzsegmentierung | Transportprotokolle gelistet, aber keine Firewalls, keine VPN-Losungen, kein Netzwerk-Monitoring |
+| **CON** (Konzepte) | Datensicherung, Schlusselmanagement, sicheres Loschen | Verschlusselungsalgorithmen gelistet, aber keine Backup-Werkzeuge, kein Key-Management (Vault), kein DLP |
+| **IND** (Industrielle IT) | ICS/SCADA, OT-Sicherheit | Vollstandig abwesend |
+| **INF** (Infrastruktur) | Physische Zutrittskontrolle, Rechenzentrumsverwaltung | Vollstandig abwesend |
+| **APP** (Anwendungen) | Webanwendungssicherheit, Verzeichnisdienste, E-Mail-Sicherheit | Datenbanken abgedeckt, aber keine WAF, kein LDAP/Verzeichnisdienst, kein E-Mail-Security-Gateway |
+
+### 3.3 BSI-C5-Cloud-Katalog
+
+Der C5:2020-Katalog definiert 17 Kontrollbereiche fur Cloud-Anbieter. Lucken
+gegenuber der Landkarte:
+
+| C5-Bereich | Was fehlt |
+|---|---|
+| **IDM** (Identitats- und Zugriffsmanagement) | Authentifizierungsprotokolle vorhanden (OAuth, OIDC), aber keine IAM-Plattform (Keycloak, FreeIPA) oder Privileged Access Management (PAM) |
+| **CRY** (Kryptographie und Schlusselmanagement) | Verschlusselungsalgorithmen vorhanden, aber kein Key-Management-Dienst (HashiCorp Vault, Barbican) oder HSM-Integration |
+| **LOG** (Protokollierung und Monitoring) | Vollstandig fehlend. Keine zentrale Logging-, Alerting- oder Monitoring-Plattform |
+| **SIM** (Sicherheitsvorfallmanagement) | Vollstandig fehlend. Kein SIEM oder Incident-Response-Plattform |
+| **BCM** (Business-Continuity-Management) | Vollstandig fehlend. Keine Backup-, Disaster-Recovery- oder Failover-Werkzeuge |
+| **AM** (Asset-Management) | Vollstandig fehlend. Keine CMDB oder Asset-Inventur (NetBox, GLPI) |
+| **PRD** (Beschaffung und Entwicklung) | CI/CD-Werkzeuge vorhanden, aber keine SAST/DAST-Sicherheitsscanner (SonarQube, Semgrep, OWASP ZAP) |
+| **SP** (Sicherheitsrichtlinien) | Keine Policy-as-Code-Werkzeuge (OPA, Kyverno, Gatekeeper) |
+| **DEV** (Cloud-Entwicklungssicherheit) | Container-Orchestrierung vorhanden, aber keine Container-Laufzeitsicherheit (Falco, KubeArmor) oder Image-Scanning (Trivy) |
+| **PI** (Portabilitat und Interoperabilitat) | Keine Datenmigrationstools oder Portabilitatsstandards (OCI in Abschnitt 2.3 aufgefuhrt) |
+
+### 3.4 EU-NIS2-Richtlinie (Anforderungen aus Artikel 21)
+
+NIS2 gilt fur die offentliche Verwaltung als wesentliche Einrichtung.
+Artikel 21 schreibt Risikomanagement-Massnahmen vor, darunter:
+
+| NIS2-Anforderung | Was fehlt |
+|---|---|
+| **Vorfallbehandlung** (24h/72h/30d-Meldung) | Kein SIEM, kein SOAR, kein Incident-Ticketing (TheHive, PagerDuty) |
+| **Business Continuity und Krisenmanagement** | Keine Backup-Werkzeuge, keine Disaster-Recovery-Orchestrierung, kein HA-Clustering |
+| **Lieferkettensicherheit** | Keine SBOM-Werkzeuge (Syft, CycloneDX), kein Dependency-Scanning (Dependabot, Renovate) |
+| **Schwachstellenbehandlung und -offenlegung** | Keine Schwachstellenscanner, kein Patch-Management, kein CVE-Tracking |
+| **Cybersicherheits-Risikobewertung** | Keine GRC-Plattform, keine Penetrationstest-Werkzeuge, keine Audit-Werkzeuge |
+| **MFA / kontinuierliche Authentifizierung** | OTP gelistet, aber keine MFA-Plattform; kein Mechanismus fur kontinuierliche Authentifizierung |
+| **Gesicherte Sprach-/Video-/Textkommunikation** | MLS fur Messaging gelistet; keine sichere Video-/Sprachplattform (Jitsi, Matrix/Element) |
+| **Cyberhygiene und Schulung** | Keine Plattformen fur Sicherheitsbewusstsein oder Schulung |
+
+### 3.5 EU Cyber Resilience Act (Anforderungen aus Anhang I)
+
+Der CRA gilt fur Softwareprodukte, die auf den EU-Markt gebracht werden.
+Wesentliche Cybersicherheitsanforderungen umfassen:
+
+| CRA-Anforderung | Was fehlt |
+|---|---|
+| **SBOM (Software Bill of Materials)** | Keine SBOM-Generatoren (Syft, CycloneDX, SPDX-Tools). Im Gesamtbild genannt, aber nicht auf der Landkarte |
+| **Schwachstellenbehandlung ohne Verzogerung** | Kein Schwachstellenscanning, kein CVE-Tracking, kein automatisiertes Patching |
+| **Sicherheitsereignis-Protokollierung und -Uberwachung** | Kein Audit-Logging, kein SIEM, kein Observability-Stack |
+| **Software-Update-Mechanismus** | Keine OTA-Update-Infrastruktur, keine Update-Signierungsinfrastruktur |
+| **Build-Signierung und Herkunftsnachweis** | Kein Sigstore/cosign, kein in-toto, kein Notary. CI/CD vorhanden, aber keine Lieferketten-Attestierung |
+| **Sichere Standardkonfiguration** | Keine Hartungswerkzeuge, keine Config-as-Code-Durchsetzung |
+| **Laufzeit-Exploit-Abschwachung** | Kein SELinux, AppArmor, gVisor, seccomp-Werkzeug auf der Landkarte |
+| **Sicheres Loschen von Daten** | Keine Werkzeuge fur sicheres Loschen oder Krypto-Shredding |
+| **Konformitatsbewertung** | Keine Compliance-Dashboards oder Dokumentationsplattformen |
+
+### 3.6 Framework-ubergreifende Luckenzusammenfassung
+
+Die folgenden Technologiebereiche werden von **mehreren Frameworks** gefordert
+und haben **keine entsprechende Technologie** auf der Landkarte. Geordnet nach
+Anzahl der Frameworks, die sie erfordern:
+
+| Luckenbereich | Grundschutz | C5 | NIS2 | CRA | Beispieltechnologien |
+|---|---|---|---|---|---|
+| **SIEM / Log-Management / Monitoring** | Ja | Ja | Ja | Ja | Wazuh, ELK/OpenSearch, Grafana, Prometheus, Graylog |
+| **IAM-Plattform / IdP** | Ja | Ja | Ja | Ja | Keycloak, FreeIPA, Zitadel, Authentik |
+| **Schwachstellenscanning** | Ja | Ja | Ja | Ja | OpenVAS/Greenbone, Trivy, Grype, Nuclei |
+| **Schlusselmanagement / Secrets** | Ja | Ja | Ja | Ja | HashiCorp Vault, SOPS, Barbican |
+| **Incident Response / SOAR** | Ja | Ja | Ja | Ja | TheHive, Cortex, Shuffle |
+| **SBOM und Lieferkettensicherheit** | -- | -- | Ja | Ja | Syft, Grype, CycloneDX, SPDX, Dependabot, Renovate |
+| **Backup und Disaster Recovery** | Ja | Ja | Ja | -- | Velero, Restic, Bareos, BorgBackup |
+| **Firewall / Netzsegmentierung** | Ja | Ja | Ja | -- | pfSense, OPNsense, Calico, Cilium, nftables |
+| **IDS/IPS / Laufzeitsicherheit** | Ja | Ja | Ja | -- | Suricata, Falco, KubeArmor, Snort |
+| **Richtliniendurchsetzung / Compliance-as-Code** | -- | Ja | -- | Ja | OPA/Gatekeeper, Kyverno, Checkov |
+| **SAST/DAST-Code-Sicherheitsscanning** | -- | Ja | -- | Ja | SonarQube, Semgrep, OWASP ZAP, Bandit |
+| **Build-Signierung / Herkunftsnachweis** | -- | -- | -- | Ja | Sigstore/cosign, in-toto, Notary |
+| **VPN** | Ja | -- | Ja | -- | WireGuard, OpenVPN, strongSwan |
+| **WAF (Web Application Firewall)** | Ja | Ja | -- | -- | ModSecurity, Coraza |
+| **Asset-Management / CMDB** | Ja | Ja | Ja | -- | NetBox, GLPI, Ralph |
+| **GRC / Risikomanagement** | Ja | Ja | Ja | -- | OpenRMF, Eramba, verinice (deutsches GRC-Tool fur IT-Grundschutz) |
+
+### 3.7 Prioritatsempfehlungen
+
+Die wirkungsstarksten Erganzungen zur Schliessung der meisten Compliance-Lucken
+uber alle vier Frameworks hinweg:
+
+1. **SIEM / Monitoring-Stack** (z.B. Wazuh + Prometheus + Grafana) -- alle 4 Frameworks
+2. **IAM-Plattform** (z.B. Keycloak) -- alle 4 Frameworks
+3. **Schwachstellenscanner** (z.B. Trivy, OpenVAS/Greenbone) -- alle 4 Frameworks
+4. **Schlusselmanagement** (z.B. HashiCorp Vault) -- alle 4 Frameworks
+5. **Incident-Response-Plattform** (z.B. TheHive) -- alle 4 Frameworks
+6. **SBOM-Werkzeuge** (z.B. Syft + Grype) -- NIS2 + CRA, auch im Gesamtbild genannt
+7. **Backup-Losung** (z.B. Velero fur K8s, Restic allgemein) -- 3 Frameworks
+8. **Firewall / Netzwerkrichtlinien** (z.B. Cilium oder OPNsense) -- 3 Frameworks
+9. **IDS / Laufzeitsicherheit** (z.B. Falco + Suricata) -- 3 Frameworks
+10. **GRC-Plattform** (z.B. verinice fur IT-Grundschutz) -- 3 Frameworks
